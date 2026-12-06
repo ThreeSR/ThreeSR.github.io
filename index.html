@@ -114,59 +114,196 @@ More news is on the way...
 		:root {
 			--bg: #ffffff;
 			--fg: #24292f;
+			--muted: #57606a;
 			--link: #0b63c5;
 			--border: #e4e7eb;
 			--spotlight: #8b0000;
-			--banner: red;
+			--thumb-bg: #ffffff;
 		}
 		html[data-theme="dark"] {
 			--bg: #0d1117;
 			--fg: #c9d1d9;
+			--muted: #8b949e;
 			--link: #58a6ff;
 			--border: #30363d;
 			--spotlight: #ff7b72;
-			--banner: #ff6b6b;
+			--thumb-bg: #f6f8fa;
 		}
 		@media (prefers-color-scheme: dark) {
 			html:not([data-theme="light"]) {
 				--bg: #0d1117;
 				--fg: #c9d1d9;
+				--muted: #8b949e;
 				--link: #58a6ff;
 				--border: #30363d;
 				--spotlight: #ff7b72;
-				--banner: #ff6b6b;
+				--thumb-bg: #f6f8fa;
 			}
 		}
-		/* Centered reading column: keeps the page comfortable on wide screens */
+		/* Centered reading column */
 		body {
-			max-width: 920px;
+			max-width: 980px;
 			margin: 0 auto;
-			padding: 28px 24px 64px;
+			padding: 40px 24px 64px;
 			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 			font-size: 16px;
-			line-height: 1.65;
+			line-height: 1.6;
 			color: var(--fg);
 			background: var(--bg);
 			transition: background 0.2s ease, color 0.2s ease;
-		}
-		h3 {
-			font-size: 1.35em;
-			margin: 2em 0 0.6em;
-			padding-bottom: 0.3em;
-			border-bottom: 1px solid var(--border);
-		}
-		body > h3:first-of-type {
-			margin-top: 0.4em;
 		}
 		a {
 			color: var(--link);
 			text-decoration: none;
 		}
+		a:hover {
+			text-decoration: underline;
+		}
+		img {
+			max-width: 100%;
+			border-radius: 4px;
+		}
+		.muted {
+			color: var(--muted);
+		}
 		.spotlight {
 			color: var(--spotlight);
 		}
-		.red-banner {
-			color: var(--banner);
+		/* Header: name, position, contact links */
+		header h1 {
+			font-size: 2em;
+			margin: 0 0 4px;
+			font-weight: 600;
+		}
+		header .position {
+			margin: 0 0 10px;
+			color: var(--muted);
+		}
+		header .links a + a::before {
+			content: "·";
+			color: var(--muted);
+			margin: 0 8px;
+			display: inline-block;
+		}
+		nav {
+			margin: 22px 0 0;
+			padding: 8px 0;
+			border-top: 1px solid var(--border);
+			border-bottom: 1px solid var(--border);
+			font-size: 0.95em;
+		}
+		nav a {
+			margin-right: 18px;
+			color: var(--fg);
+		}
+		nav a:hover {
+			color: var(--link);
+		}
+		h2 {
+			font-size: 1.3em;
+			font-weight: 600;
+			margin: 2.2em 0 0.8em;
+			padding-bottom: 0.3em;
+			border-bottom: 1px solid var(--border);
+		}
+		h4 {
+			font-size: 1em;
+			margin: 1.4em 0 0.4em;
+		}
+		ul {
+			margin: 0.3em 0;
+			padding-left: 1.3em;
+		}
+		li {
+			margin: 0.15em 0;
+		}
+		/* Job-search note: quiet accent bar instead of red text */
+		.note {
+			margin: 1em 0;
+			padding: 8px 14px;
+			border-left: 3px solid var(--link);
+			background: rgba(11, 99, 197, 0.06);
+		}
+		/* Publications: fixed-size thumbnail on the left, text on the right */
+		.pub {
+			display: grid;
+			grid-template-columns: 300px 1fr;
+			gap: 24px;
+			margin: 0 0 26px;
+		}
+		.pub .thumb img {
+			display: block;
+			width: 300px;
+			height: 190px;
+			object-fit: contain;
+			background: var(--thumb-bg);
+			border: 1px solid var(--border);
+		}
+		.pub .title {
+			font-weight: 600;
+		}
+		.pub .venue {
+			font-style: italic;
+		}
+		.pub .authors {
+			font-size: 0.95em;
+		}
+		.badge {
+			height: 17px;
+			width: auto;
+			vertical-align: text-bottom;
+			border-radius: 0;
+		}
+		/* Experience: organization + dates on one line, details below */
+		.exp {
+			margin: 0 0 18px;
+		}
+		.exp-head {
+			display: flex;
+			justify-content: space-between;
+			gap: 16px;
+		}
+		.exp-head .date {
+			color: var(--muted);
+			white-space: nowrap;
+		}
+		.exp .who {
+			color: var(--muted);
+			font-size: 0.95em;
+		}
+		.logos {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 14px 28px;
+			margin: 0.6em 0 0;
+		}
+		.logos img {
+			height: 44px;
+			width: auto;
+			object-fit: contain;
+		}
+		.logos.sponsors img {
+			height: auto;
+			width: 200px;
+		}
+		header .links a {
+			white-space: nowrap;
+		}
+		.older summary {
+			cursor: pointer;
+			color: var(--link);
+			margin: 0.4em 0;
+		}
+		.older ul {
+			font-size: 0.95em;
+		}
+		footer {
+			margin-top: 3em;
+			padding-top: 1em;
+			border-top: 1px solid var(--border);
+			font-size: 0.9em;
+			color: var(--muted);
 		}
 		#theme-toggle {
 			position: fixed;
@@ -181,14 +318,6 @@ More news is on the way...
 			font-size: 17px;
 			line-height: 1;
 			cursor: pointer;
-		}
-		a:hover {
-			text-decoration: underline;
-		}
-		/* Safety net: no image may overflow the reading column */
-		img {
-			max-width: 100%;
-			border-radius: 4px;
 		}
 		/* Click-to-zoom lightbox */
 		img.zoomable {
@@ -224,14 +353,28 @@ More news is on the way...
 		#lightbox.open img {
 			transform: scale(1);
 		}
-		.float-left {
-			float: left;
-			margin-right: 20px; /* 添加一些右边距，以便文本不会紧贴图片 */
-		}
-		.clearfix::after {
-			content: "";
-			clear: both;
-			display: table;
+		/* Phones: thumbnail above the text, dates under the organization */
+		@media (max-width: 640px) {
+			body {
+				padding: 28px 16px 48px;
+			}
+			.pub {
+				grid-template-columns: 1fr;
+				gap: 8px;
+			}
+			.pub .thumb:empty {
+				display: none;
+			}
+			.pub .thumb img {
+				width: 100%;
+				height: 210px;
+			}
+			.exp-head {
+				display: block;
+			}
+			.exp-head .date {
+				display: block;
+			}
 		}
 		</style>
 		<title>Rui Sun</title>
@@ -243,14 +386,27 @@ More news is on the way...
 		</script>
 	</head>
 	<body>
-		<h3>Hello World</h3>
+		<header>
+			<h1>Rui Sun</h1>
+			<p class="position">PhD Candidate, Computer Science, <a href="https://web.cs.ucla.edu/~kwchang/">UCLA NLP</a></p>
+			<div class="links">
+				<a href="mailto:ruis@g.ucla.edu">Email</a> <a href="https://scholar.google.com/citations?hl=en&user=_snez0AAAAAJ">Google Scholar</a> <a href="https://www.semanticscholar.org/author/Rui-Sun/2068172926">Semantic Scholar</a> <a href="https://github.com/ThreeSR">GitHub</a> <a href="https://www.linkedin.com/in/rui-sun-999717173">LinkedIn</a> <a href="https://twitter.com/RuiSun94013021">Twitter</a>
+			</div>
+			<nav>
+				<a href="#about">About</a> <a href="#news">News</a> <a href="#pub">Publications</a> <a href="#exp">Experience</a> <a href="#honors">Honors</a> <a href="#service">Service</a> <a href="#misc">Misc</a>
+			</nav>
+		</header>
+
+		<h2 id="about">About</h2>
 		<p>
-			<!-- My name is Rui Sun (Rui is pronounced as Ray). I am a CS PhD student at <a href="https://web.cs.ucla.edu/~kwchang/">UCLA NLP</a> advised by <a href="https://web.cs.ucla.edu/~kwchang/">Prof. Kai-Wei Chang</a>. I received my master's degree from <a href="https://www.columbia.edu/">Columbia University</a> (<a href="https://www.ee.columbia.edu/ms-concentrations">Research Specialization</a>, Advisor: <a href="https://scholar.google.com/citations?user=OMVTRscAAAAJ&hl=en">Prof. Shih-Fu Chang</a>). 
+			<!-- My name is Rui Sun (Rui is pronounced as Ray). I am a CS PhD student at <a href="https://web.cs.ucla.edu/~kwchang/">UCLA NLP</a> advised by <a href="https://web.cs.ucla.edu/~kwchang/">Prof. Kai-Wei Chang</a>. I received my master's degree from <a href="https://www.columbia.edu/">Columbia University</a> (<a href="https://www.ee.columbia.edu/ms-concentrations">Research Specialization</a>, Advisor: <a href="https://scholar.google.com/citations?user=OMVTRscAAAAJ&hl=en">Prof. Shih-Fu Chang</a>).
 			Prior to that, I received my bachelor's degree from <a href="https://en.xidian.edu.cn/">Xidian University</a>, where I worked with <a href="https://scholar.google.com/citations?user=SRBn7oUAAAAJ&hl">Prof. Nannan Wang</a>. -->
-			My name is Rui Sun (Rui is pronounced as Ray). I am a third-year CS PhD candidate at <a href="https://web.cs.ucla.edu/~kwchang/">UCLA NLP</a> advised by <a href="https://web.cs.ucla.edu/~kwchang/">Prof. Kai-Wei Chang</a>. My experience and research topics can be found in <a href="#exp">Experience</a> section.<br>
-			<br>
-			Recently, I have been mainly working on the full stack of multimodal agents: benchmark [<a href="https://embodied-web-agent.github.io/">Embodied Web Agents</a>], agent harness design [<a href="https://openvlharness.github.io/">OpenVLHarness</a>], data generation and trajectory synthesis, then SFT and RL training [<a href="">UniSearcher</a>, <a href="https://armap-agent.github.io/">ARMAP</a>], and inference-time improvement [<a href="https://threesr.github.io/toolsmith/">ToolSmith</a>, <a href="https://armap-agent.github.io/">ARMAP</a>, <a href="https://zjunlp.github.io/WorldMind/">WorldMind</a>]. My work covers domains including multimodal search agent [<a href="https://openvlharness.github.io/">OpenVLHarness</a>, <a href="">UniSearcher</a>, <a href="https://threesr.github.io/toolsmith/">ToolSmith</a>], agentic text-to-image generation [<a href="">UniSearcher</a>], and computer use & embodied agents [<a href="https://embodied-web-agent.github.io/">Embodied Web Agents</a>, <a href="https://zjunlp.github.io/WorldMind/">WorldMind</a>, <a href="https://armap-agent.github.io/">ARMAP</a>].<br>
-			<br>
+			My name is Rui Sun (Rui is pronounced as Ray). I am a third-year CS PhD candidate at <a href="https://web.cs.ucla.edu/~kwchang/">UCLA NLP</a> advised by <a href="https://web.cs.ucla.edu/~kwchang/">Prof. Kai-Wei Chang</a>. My experience and research topics can be found in <a href="#exp">Experience</a> section.
+		</p>
+		<p>
+			Recently, I have been mainly working on the full stack of multimodal agents: benchmark [<a href="https://embodied-web-agent.github.io/">Embodied Web Agents</a>], agent harness design [<a href="https://openvlharness.github.io/">OpenVLHarness</a>], data generation and trajectory synthesis, then SFT and RL training [<a href="">UniSearcher</a>, <a href="https://armap-agent.github.io/">ARMAP</a>], and inference-time improvement [<a href="https://threesr.github.io/toolsmith/">ToolSmith</a>, <a href="https://armap-agent.github.io/">ARMAP</a>, <a href="https://zjunlp.github.io/WorldMind/">WorldMind</a>]. My work covers domains including multimodal search agent [<a href="https://openvlharness.github.io/">OpenVLHarness</a>, <a href="">UniSearcher</a>, <a href="https://threesr.github.io/toolsmith/">ToolSmith</a>], agentic text-to-image generation [<a href="">UniSearcher</a>], and computer use & embodied agents [<a href="https://embodied-web-agent.github.io/">Embodied Web Agents</a>, <a href="https://zjunlp.github.io/WorldMind/">WorldMind</a>, <a href="https://armap-agent.github.io/">ARMAP</a>].
+		</p>
+		<p>
 			Eariler, I worked on general vision language understanding and visual commonsense reasoning [<a href="https://aclanthology.org/2023.findings-emnlp.755.pdf">IdealGPT</a>, <a href="https://openreview.net/forum?id=MNShbDSxKH">GENOME</a>, <a href="https://aclanthology.org/2023.findings-acl.49/">UniFine</a>, <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/734abb86d3caa949f44da8a093717f61-Abstract-Datasets_and_Benchmarks_Track.html">JourneyBench</a>, <a href="https://aclanthology.org/2022.findings-emnlp.399/">Visual Commonsense Grounding</a>]. You can find more below.
 			<!-- My research interests are Vision-Language Multimodal Learning, Natural Language Processing, and Computer Vision.<br> -->
 			<!-- <br> -->
@@ -258,24 +414,19 @@ More news is on the way...
 			<!-- <br> -->
 			<!-- Multimodal Learning is a broad topic, if you would like to know more about what I am doing and what I did, please jump to <a href="#pub">Publication</a> or <a href="#exp">Experience</a> section. -->
 		</p>
-		<p>
-			<a href="https://github.com/ThreeSR">[GitHub]</a> 
-			<a href="https://www.linkedin.com/in/rui-sun-999717173">[LinkedIn]</a> 
-			<a href="https://twitter.com/RuiSun94013021">[Twitter]</a>
-			<a href="mailto:ruis@g.ucla.edu">[Email]</a> (Please contact me via UCLA email address; I seldom check previous Columbia email)<br>
+		<p class="muted">
+			Please contact me via UCLA email address; I seldom check previous Columbia email.
 			<!-- I maintain a list of Multimodal Learning papers <a href="https://github.com/ThreeSR/Paper-Reading">HERE</a>. Let's dive into Multimodal Learning together. -->
 		</p>
 		<!-- announcement -->
-		<p>
-			<!-- <strong class="red-banner">I am actively looking for PhD opportunities(24 Fall) and Research Interns(24 Spring and 24 Summer). If you believe I can be a good fit, please <a href="mailto:rs4110@columbia.edu">Email</a> me to let me know. Thanks~</strong> -->
-			<!-- <strong class="red-banner">I am actively looking for PhD opportunities(24 Fall) and Research Interns(24 Spring and 24 Summer). If you believe I can be a good fit, please <a href="mailto:rs4110@columbia.edu">Email</a> me to let me know. Thanks~</strong> -->
-			<!-- <strong class="red-banner">I am actively looking for Research Intern opportunities in 2025. If you believe I can be a good fit, please <a href="mailto:ruis@g.ucla.edu">Email</a> me to let me know. Thanks~</strong> -->
-			<strong class="red-banner">I am actively looking for Research Intern opportunities in 2027. If you believe I can be a good fit, please <a href="mailto:ruis@g.ucla.edu">Email</a> me to let me know. Thanks~</strong>
+		<!-- <strong class="red-banner">I am actively looking for PhD opportunities(24 Fall) and Research Interns(24 Spring and 24 Summer). If you believe I can be a good fit, please <a href="mailto:rs4110@columbia.edu">Email</a> me to let me know. Thanks~</strong> -->
+		<!-- <strong class="red-banner">I am actively looking for PhD opportunities(24 Fall) and Research Interns(24 Spring and 24 Summer). If you believe I can be a good fit, please <a href="mailto:rs4110@columbia.edu">Email</a> me to let me know. Thanks~</strong> -->
+		<!-- <strong class="red-banner">I am actively looking for Research Intern opportunities in 2025. If you believe I can be a good fit, please <a href="mailto:ruis@g.ucla.edu">Email</a> me to let me know. Thanks~</strong> -->
+		<p class="note">
+			I am actively looking for Research Intern opportunities in 2027. If you believe I can be a good fit, please <a href="mailto:ruis@g.ucla.edu">Email</a> me to let me know. Thanks~
 		</p>
-		<p>
-			If you would like to know more about me, you could view the source code of this webpage for more information. (Right-click the page and select View Page Source)
-		</p>
-		<p>
+
+		<p class="muted">
 			<!-- Last Update: 12/14/2023 -->
 			<!-- Last Update: 5/7/2024<br> -->
 			<!-- Last Update: 8/23/2024<br> -->
@@ -288,284 +439,394 @@ More news is on the way...
 			<!-- Last Update: 08/21/2026<br> -->
 			<!-- Last Update: 10/15/2026<br> -->
 			<!-- Last Update: 11/24/2026<br> -->
-			Last Update: 12/04/2026<br>
-			<br><b>News</b><br> 
-			<u>Became PhD Candidate</u><br>
-			<u>ToolSmith is officially released! [<a href="https://threesr.github.io/toolsmith/">Webpage</a>]</u><br>
-			<u>OpenVLHarness is released. Welcome to try it out! [<a href="https://openvlharness.github.io/">Webpage</a>]</u><br>
-			<u>Recognized as <a href="https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee">CVPR 2026 Outstanding Reviewer</a> (Top 5%)</u>
-			<!-- <br><b>News:</b> <u>Two papers are accepted by Findings of EMNLP 2026.</u> -->
-			<!-- <br> -->
-			<!-- <b>Recent News (08/2025,09/2025):</b> <br>
-			<br>
-			<u>One paper on <a href="https://embodied-web-agent.github.io/">Embodied Web Agent</a> is accepted by NeurIPS 2025 Datasets and Benchmarks Track as a <b><span class="spotlight">Spotlight</span></b> paper.</u> <strong class="red-banner"> This paper concretizes my current research roadmap: a Multimodal Language Agent should be able to tackle tasks in both the digital world and the real world, freely moving between these environments to achieve unified automation. Feel free to have a look at our work!</strong><br>
-			<br>
-			<u>One proposal on Language Agent Security was funded by <a href="https://research.google/programs-and-events/research-scholar-program/recipients/?filtertab=2025">Google Research Scholar Program</a> (led by <a href="https://scholar.google.com/citations?user=16r7ZhsAAAAJ">Prof. Chris Thomas</a>)</u><br>
-			<br>
-			<u>One proposal on Multimodal Language Agent was funded by <a href="https://www.sciencehub.ucla.edu/">Amazon Science Hub</a> (advised by <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>)</u><br>
-			<br> -->
-			<!-- I joined <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/">Microsoft Research, Redmond</a> as a Research Intern. We can meet if you're also in Building 99, haha! -->
-			<!-- <b>News:</b> <u>One paper on Inference Time Scaling for Language Agent is accepted by ICLR 2025. Look forward to seeing old and new friends in Singapore!</u> -->
-			<!-- <b>News:</b><br>
-			<u><a href="https://arxiv.org/abs/2409.12953">One paper</a> on Vision and Language Understanding Evaluation is accepted by NeurIPS 2024 Datasets and Benchmarks Track. Congrats to <a href="https://scholar.google.com/citations?user=uqHPnmgAAAAJ&hl=en">Zhecan Wang!</a></u><br> -->
-			<!-- <u><a href="https://arxiv.org/abs/2405.11145">One paper</a> on Vision Language Models Hallucination Mitigation was accepted by ACM MM 2024. Congrats to <a href="https://openreview.net/profile?id=~Junzhang_Liu1">Junzhang Liu!</a></u> -->
-			<!-- <b>News:</b> <u>One paper on Neuro-Symbolic Visual Reasoning is accepted by ICLR 2024.</u> -->
+			<!-- Last Update: 12/04/2026<br> -->
+			Last Update: 12/05/2026
 		</p>
-		<h3 id="pub">Publications and Preprints</h3>
-		<a href="https://scholar.google.com/citations?hl=en&user=_snez0AAAAAJ">[Google Scholar]</a> <a href="https://www.semanticscholar.org/author/Rui-Sun/2068172926">[Semantic Scholar]</a> (My most up-to-date paper list)<br>
+
+		<h2 id="news">News</h2>
+		<ul>
+			<li>Became PhD Candidate</li>
+			<li>ToolSmith is officially released! [<a href="https://threesr.github.io/toolsmith/">Webpage</a>]</li>
+			<li>OpenVLHarness is released. Welcome to try it out! [<a href="https://openvlharness.github.io/">Webpage</a>]</li>
+			<li>Recognized as <a href="https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee">CVPR 2026 Outstanding Reviewer</a> (Top 5%)</li>
+		</ul>
+		<details class="older">
+			<summary>Older news</summary>
+			<ul>
+				<li><span class="muted">2026/07</span>&nbsp; One paper was released on ArXiv. It is on Agent Memory Use. One paper was accepted by COLM 2026.</li>
+				<li><span class="muted">2026/03</span>&nbsp; One paper was released on ArXiv. It is on Multi-agent Communication Topology.</li>
+				<li><span class="muted">2026/01</span>&nbsp; Two papers were released on ArXiv. One is the extension of Embodied Web Agent, the other is on Image Generation.</li>
+				<li><span class="muted">2025/09</span>&nbsp; One paper on General Embodied Agent was accepted by NeurIPS 2025 Datasets and Benchmarks Track as a Spotlight paper</li>
+				<li><span class="muted">2025/08</span>&nbsp; One proposal on Multimodal Language Agent was funded by Amazon Science Hub (advised by Prof. Kai-Wei Chang)</li>
+				<li><span class="muted">2025/06</span>&nbsp; Joined Deep Learning Group at Microsoft Research, Redmond as a Research Intern, working on Language Agent</li>
+				<li><span class="muted">2025/06</span>&nbsp; One paper on Embodied Web Agent was released on ArXiv</li>
+				<li><span class="muted">2025/06</span>&nbsp; One proposal on Language Agent security was funded by Google Research Scholar Program (led by Prof. Chris Thomas)</li>
+				<li><span class="muted">2025/03</span>&nbsp; One paper on Inference Time Scaling for Language Agent is accepted by ICLR 2025. Look forward to seeing old and new friends in Singapore!</li>
+			</ul>
+		</details>
+		<!-- <br><b>News:</b> <u>Two papers are accepted by Findings of EMNLP 2026.</u> -->
+		<!-- <br> -->
+		<!-- <b>Recent News (08/2025,09/2025):</b> <br>
 		<br>
-		*, ** denotes equal contribution (co-first and co-second authorship); † denotes correspondence author or equal advising<br>
-		<br>Reverse chronological order<br>
+		<u>One paper on <a href="https://embodied-web-agent.github.io/">Embodied Web Agent</a> is accepted by NeurIPS 2025 Datasets and Benchmarks Track as a <b><span class="spotlight">Spotlight</span></b> paper.</u> <strong class="red-banner"> This paper concretizes my current research roadmap: a Multimodal Language Agent should be able to tackle tasks in both the digital world and the real world, freely moving between these environments to achieve unified automation. Feel free to have a look at our work!</strong><br>
+		<br>
+		<u>One proposal on Language Agent Security was funded by <a href="https://research.google/programs-and-events/research-scholar-program/recipients/?filtertab=2025">Google Research Scholar Program</a> (led by <a href="https://scholar.google.com/citations?user=16r7ZhsAAAAJ">Prof. Chris Thomas</a>)</u><br>
+		<br>
+		<u>One proposal on Multimodal Language Agent was funded by <a href="https://www.sciencehub.ucla.edu/">Amazon Science Hub</a> (advised by <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>)</u><br>
+		<br> -->
+		<!-- I joined <a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/">Microsoft Research, Redmond</a> as a Research Intern. We can meet if you're also in Building 99, haha! -->
+		<!-- <b>News:</b> <u>One paper on Inference Time Scaling for Language Agent is accepted by ICLR 2025. Look forward to seeing old and new friends in Singapore!</u> -->
+		<!-- <b>News:</b><br>
+		<u><a href="https://arxiv.org/abs/2409.12953">One paper</a> on Vision and Language Understanding Evaluation is accepted by NeurIPS 2024 Datasets and Benchmarks Track. Congrats to <a href="https://scholar.google.com/citations?user=uqHPnmgAAAAJ&hl=en">Zhecan Wang!</a></u><br> -->
+		<!-- <u><a href="https://arxiv.org/abs/2405.11145">One paper</a> on Vision Language Models Hallucination Mitigation was accepted by ACM MM 2024. Congrats to <a href="https://openreview.net/profile?id=~Junzhang_Liu1">Junzhang Liu!</a></u> -->
+		<!-- <b>News:</b> <u>One paper on Neuro-Symbolic Visual Reasoning is accepted by ICLR 2024.</u> -->
+
+		<h2 id="pub">Publications and Preprints</h2>
+		<p class="muted">
+			Reverse chronological order. *, ** denotes equal contribution (co-first and co-second authorship); † denotes correspondence author or equal advising. My most up-to-date paper list is on <a href="https://scholar.google.com/citations?hl=en&user=_snez0AAAAAJ">Google Scholar</a> and <a href="https://www.semanticscholar.org/author/Rui-Sun/2068172926">Semantic Scholar</a>.
+		</p>
 		<!-- <p>
 			More papers will be released later this year<br>
 		</p> -->
-		<p>
-			<!-- <img src="fig/unisearcher_teaser.png" alt="UniSearcher" style="width: 450px; max-width: 100%; height: auto;"><br> -->
-			<!--
-			<b>UniSearcher: A Unified Visual Tool Use Agent for Search-Augmented Multimodal Understanding and Image Generation</b><br>
-			<! -- Will be on Arxiv<br> -- >
-			<strong>Rui Sun</strong>, Ruiyi Zhang, Tian Cao, Zhen Yang, Kai-Wei Chang, Zhe Gan<br>
-			To be released; Available upon request<br>
-			<! -- [<a href="">Paper</a>]<br> -- >
-			<br>
-			<b>Introducing LiteSearcher</b><br>
-			<strong>Rui Sun</strong><br>
-			To be released<br>
-			<br>
-			-->
-			<b>Two More Works are on the Way</b><br>
-			<br>
-			<img src="fig/openvlharness_teaser.png" alt="OpenVLHarness" style="width: 800px; max-width: 100%; height: auto;"><br>
-			<b>OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory</b><br>
-			Arxiv 2026<br>
-			Yu Zhou*, Cheng-Fu Yang*, <strong>Rui Sun*</strong>, Di Wu*, Sibo Peng, Mingyang Zhang, Zhen Yang, Ruiyi Zhang, Nanyun Peng, Zhe Gan†, Kai-Wei Chang†<br>
-			[<a href="https://arxiv.org/abs/2610.26860">Paper</a>]
-			[<a href="https://openvlharness.github.io/">Project Page</a>][<a href="https://github.com/uclanlp/OpenVLHarness">Code</a>] <a href="https://github.com/uclanlp/OpenVLHarness"><img src="https://img.shields.io/github/stars/uclanlp/OpenVLHarness?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a> <a href="https://huggingface.co/papers/2610.26860"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fpapers%2F2610.26860&query=%24.upvotes&label=%F0%9F%A4%97%20upvotes&style=social" alt="HuggingFace Daily Paper upvotes" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a> <a href="https://huggingface.co/papers/2610.26860"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-%233-blue?style=social" alt="HuggingFace Daily Paper #3" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a><br>
-			<br>
-			<img src="fig/tool_smith.png" alt="Tool_Smith" style="width: 370px; max-width: 100%; height: auto;"><br>
-			<b>ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</b><br>
-			Findings of EMNLP 2026 (long)<br>
-			<strong>Rui Sun</strong>, Junhua Huang, Luca Zancato, Md Mofijul Islam†, Kai-Wei Chang†<br>
-			<!-- Will be released with another work, stay tuned.<br> -->
-			[<a href="https://aclanthology.org/2026.findings-emnlp.1699.pdf">Paper</a>]
-			[<a href="https://threesr.github.io/toolsmith/">Project Page</a>][<a href="https://github.com/uclanlp/OpenVLHarness">Code</a>] <a href="https://github.com/uclanlp/OpenVLHarness"><img src="https://img.shields.io/github/stars/uclanlp/OpenVLHarness?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a><br>
-			<br>
-			<b>Does Inference-Time Reasoning Really Improve Video Understanding?</b><br>
-			NeurIPS 2026<br>
-			Zhuohao Yu, Yu Zhou, Zhecan Wang, <strong>Rui Sun</strong>, Kai-Wei Chang, Nanyun Peng<br>
-			[<a href="https://openreview.net/forum?id=GJtLZ5sLOQ#discussion">Paper</a>]<br>
-			<br>
-			<b>Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents</b><br>
-			Arxiv 2026<br>
-			Eric Hanchen Jiang, Zhi Zhang, Yuchen Wu, Levina Li, Dong Liu, Xiao Liang, <strong>Rui Sun</strong>, Yubei Li, Edward Sun, Haozheng Luo, Zhaolu Kang, Aylin Caliskan, Kai-Wei Chang, Ying Nian Wu<br>
-			[<a href="https://arxiv.org/pdf/2607.13591">Paper</a>] [<a href="https://github.com/ericjiang18/MemCon">Code</a>]<br>
-			<br>
-			<b>Agent Q-Mix: Selecting the Right Action for LLM Multi-Agent Systems through Reinforcement Learning</b><br>
-			COLM 2026<br>
-			Eric Hanchen Jiang*, Levina Li*, <strong>Rui Sun</strong>, Xiao Liang, Yubei Li, Yuchen Wu, Haozheng Luo, Hengli Li, Zhi Zhang, Zhaolu Kang, Kai-Wei Chang, Ying Nian Wu<br>
-			[<a href="https://openreview.net/forum?id=QTehV2Qncq">Paper</a>] [<a href="https://github.com/ericjiang18/Agent-Q-Mix">Code</a>]<br>
-			<br>
-			<img src="fig/world_mind.png" alt="World_Mind" style="width: 300px; max-width: 100%; height: auto;"><br>
-			<b>Aligning Agentic World Models via Knowledgeable Experience Learning</b><br>
-			Findings of EMNLP 2026 (long)<br>
-			Baochang Ren, Yunzhi Yao, <strong>Rui Sun</strong>, Shuofei Qiao, Ningyu Zhang, Huajun Chen<br>
-			[<a href="https://arxiv.org/abs/2601.13247">Paper</a>]
-			[<a href="https://zjunlp.github.io/WorldMind/">Project Page</a>][<a href="https://github.com/zjunlp/WorldMind">Code</a>] <a href="https://github.com/zjunlp/WorldMind"><img src="https://img.shields.io/github/stars/zjunlp/WorldMind?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a><br>
-			<br>
-			<b>Why Instruction-Based Unlearning Fails in Diffusion Models?</b><br>
-			Arxiv 2026<br>
-			Zeliang Zhang, <strong>Rui Sun</strong>, Jiani Liu, Qi Wu, Chenliang Xu<br>
-			[<a href="https://arxiv.org/abs/2604.01514">Paper</a>]<br>
-			<br>
-			<img src="fig/ewa2.png" alt="EWA" style="width: 800px; max-width: 100%; height: auto;"><br>
-			<b>EMBODIED WEB AGENTS: Bridging Physical-Digital Realms for Integrated Agent Intelligence</b><br>
-			NeurIPS 2025 Datasets and Benchmarks Track <b><span class="spotlight">(Spotlight, Top 3%)</span></b><br>
-			Yining Hong*, <strong>Rui Sun*</strong>, Bingxuan Li**, Xingcheng Yao**, Maxine Wu**, Alexander Chien**, Da Yin, Ying Nian Wu, Zhecan James Wang, Kai-Wei Chang<br>
-			[<a href="https://openreview.net/forum?id=8wyCbbzF4Q">Paper</a>]
-			[<a href="https://embodied-web-agent.github.io/">Project Page</a>][<a href="https://github.com/Embodied-Web-Agent/Embodied-Web-Agent">Code</a>] [<a href="https://x.com/yining_hong/status/1935520190994997314">Twitter</a>] <a href="https://github.com/Embodied-Web-Agent/Embodied-Web-Agent"><img src="https://img.shields.io/github/stars/Embodied-Web-Agent/Embodied-Web-Agent?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a><br>
-			<br>
-			<img src="fig/armap.jpg" alt="ARMAP" style="width: 750px; max-width: 100%; height: auto;"><br>
-			<b>ARMAP: Scaling Autonomous Agents via Automatic Reward Modeling And Planning</b><br>
-			ICLR 2025<br>
-			Zhenfang Chen*, Delin Chen*, <strong>Rui Sun*</strong>, Wenjun Liu*, Chuang Gan<br>
-			[<a href="https://openreview.net/forum?id=womU9cEwcO">Paper</a>] [<a href="https://github.com/ThreeSR/Awesome-Inference-Time-Scaling">Paper List of Inference/Test Time Scaling/Computing</a> <a href="https://github.com/ThreeSR/Awesome-Inference-Time-Scaling"><img src="https://img.shields.io/github/stars/ThreeSR/Awesome-Inference-Time-Scaling?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a>]
-			[<a href="https://armap-agent.github.io/">Project Page</a>][<a href="https://github.com/heaplax/ARMAP">Code</a>] [<a href="https://x.com/RuiSun94013021/status/1892349398274781263">Twitter</a>]<br>
-			<br>
-			<img src="fig/journey_bench.jpg" alt="JB" style="width: 650px; max-width: 100%; height: auto;"><br>
-			<b>JourneyBench: A Challenging One-Stop Vision-Language Understanding Benchmark of Generated Images</b><br>
-			NeurIPS 2024 Datasets and Benchmarks Track<br>
-			Zhecan Wang*, Junzhang Liu*, Chia-Wei Tang, Hani Alomari, Anushka Sivakumar, <strong>Rui Sun</strong>, Wenhao Li, Md. Atabuzzaman, Hammad Ayyubi, Haoxuan You, Alvi Md Ishmam, Kai-Wei Chang, Shih-Fu Chang, Chris Thomas<br>
-			[<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/734abb86d3caa949f44da8a093717f61-Abstract-Datasets_and_Benchmarks_Track.html">Paper</a>] [<a href="https://journeybench.github.io/">Project Page</a>][<a href="https://github.com/JourneyBench/JourneyBench">Code</a>] [<a href="https://mp.weixin.qq.com/s/TmjhTEp5BkAoX18aeIms2g">量子位</a>] [<a href="https://x.com/ZCJW2021/status/1866752088077652064">Twitter</a>]<br>
-			<br>
-			<img src="fig/cara.jpg" alt="CARA" style="width: 550px; max-width: 100%; height: auto;"><br>
-			<b>Detecting Multimodal Situations with Insufficient Context and Abstaining from Baseless Predictions</b><br>
-			ACM MM 2024 (long)<br>
-			Junzhang Liu*, Zhecan Wang*, Hammad Ayyubi*, Haoxuan You, Chris Thomas, <strong>Rui Sun</strong>, Shih-Fu Chang, Kai-Wei Chang<br>
-			[<a href="https://arxiv.org/abs/2405.11145">Paper</a>][<a href="https://github.com/JunzhangLiu/CARA">Code</a>]<br>
-			<br>
-			<img src="fig/genome.jpg" alt="GENOME" style="width: 600px; max-width: 100%; height: auto;"><br>
+		<!-- <img src="fig/unisearcher_teaser.png" alt="UniSearcher" style="width: 450px; max-width: 100%; height: auto;"><br> -->
+		<!--
+		<b>UniSearcher: A Unified Visual Tool Use Agent for Search-Augmented Multimodal Understanding and Image Generation</b><br>
+		<! -- Will be on Arxiv<br> -- >
+		<strong>Rui Sun</strong>, Ruiyi Zhang, Tian Cao, Zhen Yang, Kai-Wei Chang, Zhe Gan<br>
+		To be released; Available upon request<br>
+		<! -- [<a href="">Paper</a>]<br> -- >
+		<br>
+		<b>Introducing LiteSearcher</b><br>
+		<strong>Rui Sun</strong><br>
+		To be released<br>
+		<br>
+		-->
+		<p><b>Two More Works are on the Way</b></p>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/openvlharness_teaser.png" alt="OpenVLHarness"></div>
+			<div>
+				<div class="title">OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory</div>
+				<div class="authors">Yu Zhou*, Cheng-Fu Yang*, <strong>Rui Sun*</strong>, Di Wu*, Sibo Peng, Mingyang Zhang, Zhen Yang, Ruiyi Zhang, Nanyun Peng, Zhe Gan†, Kai-Wei Chang†</div>
+				<div class="venue">Arxiv 2026</div>
+				<div>[<a href="https://arxiv.org/abs/2610.26860">Paper</a>] [<a href="https://openvlharness.github.io/">Project Page</a>] [<a href="https://github.com/uclanlp/OpenVLHarness">Code</a>] <a href="https://github.com/uclanlp/OpenVLHarness"><img class="badge" src="https://img.shields.io/github/stars/uclanlp/OpenVLHarness?style=social" alt="GitHub stars"></a> <a href="https://huggingface.co/papers/2610.26860"><img class="badge" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fpapers%2F2610.26860&query=%24.upvotes&label=%F0%9F%A4%97%20upvotes&style=social" alt="HuggingFace Daily Paper upvotes"></a> <a href="https://huggingface.co/papers/2610.26860"><img class="badge" src="https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-%233-blue?style=social" alt="HuggingFace Daily Paper #3"></a></div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/tool_smith.png" alt="Tool_Smith"></div>
+			<div>
+				<div class="title">ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</div>
+				<div class="authors"><strong>Rui Sun</strong>, Junhua Huang, Luca Zancato, Md Mofijul Islam†, Kai-Wei Chang†</div>
+				<div class="venue">Findings of EMNLP 2026 (long)</div>
+				<!-- Will be released with another work, stay tuned.<br> -->
+				<div>[<a href="https://aclanthology.org/2026.findings-emnlp.1699.pdf">Paper</a>] [<a href="https://threesr.github.io/toolsmith/">Project Page</a>] [<a href="https://github.com/uclanlp/OpenVLHarness">Code</a>] <a href="https://github.com/uclanlp/OpenVLHarness"><img class="badge" src="https://img.shields.io/github/stars/uclanlp/OpenVLHarness?style=social" alt="GitHub stars"></a></div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"></div>
+			<div>
+				<div class="title">Does Inference-Time Reasoning Really Improve Video Understanding?</div>
+				<div class="authors">Zhuohao Yu, Yu Zhou, Zhecan Wang, <strong>Rui Sun</strong>, Kai-Wei Chang, Nanyun Peng</div>
+				<div class="venue">NeurIPS 2026</div>
+				<div>[<a href="https://openreview.net/forum?id=GJtLZ5sLOQ#discussion">Paper</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"></div>
+			<div>
+				<div class="title">Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents</div>
+				<div class="authors">Eric Hanchen Jiang, Zhi Zhang, Yuchen Wu, Levina Li, Dong Liu, Xiao Liang, <strong>Rui Sun</strong>, Yubei Li, Edward Sun, Haozheng Luo, Zhaolu Kang, Aylin Caliskan, Kai-Wei Chang, Ying Nian Wu</div>
+				<div class="venue">Arxiv 2026</div>
+				<div>[<a href="https://arxiv.org/pdf/2607.13591">Paper</a>] [<a href="https://github.com/ericjiang18/MemCon">Code</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"></div>
+			<div>
+				<div class="title">Agent Q-Mix: Selecting the Right Action for LLM Multi-Agent Systems through Reinforcement Learning</div>
+				<div class="authors">Eric Hanchen Jiang*, Levina Li*, <strong>Rui Sun</strong>, Xiao Liang, Yubei Li, Yuchen Wu, Haozheng Luo, Hengli Li, Zhi Zhang, Zhaolu Kang, Kai-Wei Chang, Ying Nian Wu</div>
+				<div class="venue">COLM 2026</div>
+				<div>[<a href="https://openreview.net/forum?id=QTehV2Qncq">Paper</a>] [<a href="https://github.com/ericjiang18/Agent-Q-Mix">Code</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/world_mind.png" alt="World_Mind"></div>
+			<div>
+				<div class="title">Aligning Agentic World Models via Knowledgeable Experience Learning</div>
+				<div class="authors">Baochang Ren, Yunzhi Yao, <strong>Rui Sun</strong>, Shuofei Qiao, Ningyu Zhang, Huajun Chen</div>
+				<div class="venue">Findings of EMNLP 2026 (long)</div>
+				<div>[<a href="https://arxiv.org/abs/2601.13247">Paper</a>] [<a href="https://zjunlp.github.io/WorldMind/">Project Page</a>] [<a href="https://github.com/zjunlp/WorldMind">Code</a>] <a href="https://github.com/zjunlp/WorldMind"><img class="badge" src="https://img.shields.io/github/stars/zjunlp/WorldMind?style=social" alt="GitHub stars"></a></div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"></div>
+			<div>
+				<div class="title">Why Instruction-Based Unlearning Fails in Diffusion Models?</div>
+				<div class="authors">Zeliang Zhang, <strong>Rui Sun</strong>, Jiani Liu, Qi Wu, Chenliang Xu</div>
+				<div class="venue">Arxiv 2026</div>
+				<div>[<a href="https://arxiv.org/abs/2604.01514">Paper</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/ewa2.png" alt="EWA"></div>
+			<div>
+				<div class="title">EMBODIED WEB AGENTS: Bridging Physical-Digital Realms for Integrated Agent Intelligence</div>
+				<div class="authors">Yining Hong*, <strong>Rui Sun*</strong>, Bingxuan Li**, Xingcheng Yao**, Maxine Wu**, Alexander Chien**, Da Yin, Ying Nian Wu, Zhecan James Wang, Kai-Wei Chang</div>
+				<div class="venue">NeurIPS 2025 Datasets and Benchmarks Track <b class="spotlight" style="font-style: normal;">(Spotlight, Top 3%)</b></div>
+				<div>[<a href="https://openreview.net/forum?id=8wyCbbzF4Q">Paper</a>] [<a href="https://embodied-web-agent.github.io/">Project Page</a>] [<a href="https://github.com/Embodied-Web-Agent/Embodied-Web-Agent">Code</a>] [<a href="https://x.com/yining_hong/status/1935520190994997314">Twitter</a>] <a href="https://github.com/Embodied-Web-Agent/Embodied-Web-Agent"><img class="badge" src="https://img.shields.io/github/stars/Embodied-Web-Agent/Embodied-Web-Agent?style=social" alt="GitHub stars"></a></div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/armap.jpg" alt="ARMAP"></div>
+			<div>
+				<div class="title">ARMAP: Scaling Autonomous Agents via Automatic Reward Modeling And Planning</div>
+				<div class="authors">Zhenfang Chen*, Delin Chen*, <strong>Rui Sun*</strong>, Wenjun Liu*, Chuang Gan</div>
+				<div class="venue">ICLR 2025</div>
+				<div>[<a href="https://openreview.net/forum?id=womU9cEwcO">Paper</a>] [<a href="https://armap-agent.github.io/">Project Page</a>] [<a href="https://github.com/heaplax/ARMAP">Code</a>] [<a href="https://x.com/RuiSun94013021/status/1892349398274781263">Twitter</a>] [<a href="https://github.com/ThreeSR/Awesome-Inference-Time-Scaling">Paper List of Inference/Test Time Scaling/Computing</a> <a href="https://github.com/ThreeSR/Awesome-Inference-Time-Scaling"><img class="badge" src="https://img.shields.io/github/stars/ThreeSR/Awesome-Inference-Time-Scaling?style=social" alt="GitHub stars"></a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/journey_bench.jpg" alt="JB"></div>
+			<div>
+				<div class="title">JourneyBench: A Challenging One-Stop Vision-Language Understanding Benchmark of Generated Images</div>
+				<div class="authors">Zhecan Wang*, Junzhang Liu*, Chia-Wei Tang, Hani Alomari, Anushka Sivakumar, <strong>Rui Sun</strong>, Wenhao Li, Md. Atabuzzaman, Hammad Ayyubi, Haoxuan You, Alvi Md Ishmam, Kai-Wei Chang, Shih-Fu Chang, Chris Thomas</div>
+				<div class="venue">NeurIPS 2024 Datasets and Benchmarks Track</div>
+				<div>[<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/734abb86d3caa949f44da8a093717f61-Abstract-Datasets_and_Benchmarks_Track.html">Paper</a>] [<a href="https://journeybench.github.io/">Project Page</a>] [<a href="https://github.com/JourneyBench/JourneyBench">Code</a>] [<a href="https://mp.weixin.qq.com/s/TmjhTEp5BkAoX18aeIms2g">量子位</a>] [<a href="https://x.com/ZCJW2021/status/1866752088077652064">Twitter</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/cara.jpg" alt="CARA"></div>
+			<div>
+				<div class="title">Detecting Multimodal Situations with Insufficient Context and Abstaining from Baseless Predictions</div>
+				<div class="authors">Junzhang Liu*, Zhecan Wang*, Hammad Ayyubi*, Haoxuan You, Chris Thomas, <strong>Rui Sun</strong>, Shih-Fu Chang, Kai-Wei Chang</div>
+				<div class="venue">ACM MM 2024 (long)</div>
+				<div>[<a href="https://arxiv.org/abs/2405.11145">Paper</a>] [<a href="https://github.com/JunzhangLiu/CARA">Code</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/genome.jpg" alt="GENOME"></div>
 			<!-- <video width="320" height="200" controls>
 				<source src="https://drive.google.com/file/d/1MbTWM1QypP-aog15BeO6LxDg346r7f1I/view" type="video/mp4">
 				Your browser doesn't support video label.
 			</video><br> -->
-			<b>GENOME: Generative Neuro-Symbolic Visual Reasoning by Growing and Reusing Modules</b><br>
-			ICLR 2024<br>
-			Zhenfang Chen*, <strong>Rui Sun*</strong>, Wenjun Liu*, Yining Hong, Chuang Gan<br>
-			[<a href="https://openreview.net/forum?id=MNShbDSxKH">Paper</a>] [<a href="https://vis-www.cs.umass.edu/genome/">Project Page</a>][<a href="https://drive.google.com/file/d/1MbTWM1QypP-aog15BeO6LxDg346r7f1I/view?usp=drive_link">Video Demo</a>][<a href="https://github.com/UMass-Foundation-Model/genome">Code</a>] [<a href="https://x.com/_akhaliq/status/1722472406818701724">Twitter</a>]<br>
-			<!-- </div> -->
-			<br>
-			<!-- <div class="clearfix">
-			<img src="fig/idealgpt.jpg" alt="IdealGPT" style="width: 132px; max-width: 100%; height: auto;" class="float-left"><br> -->
-			<img src="fig/idealgpt.jpg" alt="IdealGPT" style="width: 600px; max-width: 100%; height: auto;"><br>
-			<b>IdealGPT: Iteratively Decomposing Vision and Language Reasoning via Large Language Models</b><br>
-			Findings of EMNLP 2023 (long)<br>
-			Haoxuan You*, <strong>Rui Sun*</strong>, Zhecan Wang*, Long Chen, Gengyu Wang, Hammad A. Ayyubi, Kai-Wei Chang, Shih-Fu Chang<br>
-			[<a href="https://aclanthology.org/2023.findings-emnlp.755.pdf">Paper</a>][<a href="https://github.com/Hxyou/IdealGPT">Code</a>] <a href="https://github.com/Hxyou/IdealGPT"><img src="https://img.shields.io/github/stars/Hxyou/IdealGPT?style=social" alt="GitHub stars" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a> <a href="https://scholar.google.com/scholar?q=IdealGPT%3A+Iteratively+Decomposing+Vision+and+Language+Reasoning+via+Large+Language+Models"><img src="https://img.shields.io/badge/citations-117-blue?style=social" alt="Google Scholar citations" style="height: 17px; width: auto; vertical-align: text-bottom; border-radius: 0;"></a><br>
-			<!-- </div> -->
-			<br>
-			<img src="fig/unifine.jpg" alt="UniFine" style="width: 387px; max-width: 100%; height: auto;"><br>
-			<b>UniFine: A Unified and Fine-grained Approach for Zero-shot Vision-Language Understanding</b><br>
-			Findings of ACL 2023 (long)<br>
-			<strong>Rui Sun*</strong>, Zhecan Wang*, Haoxuan You*, Noel Codella, Kai-Wei Chang, Shih-Fu Chang<br>
-			[<a href="https://aclanthology.org/2023.findings-acl.49/">Paper</a>][<a href="https://github.com/ThreeSR/UniFine">Code</a>]<br>
-			<br>
-			<img src="fig/vcg.jpg" alt="VCG" style="width: 700px; max-width: 100%; height: auto;"><br>
-			<b>Find Someone Who: Visual Commonsense Understanding in Human-Centric Grounding</b><br>
-			Findings of EMNLP 2022 (long)<br>
-			Haoxuan You, <strong>Rui Sun</strong>, Zhecan Wang, Kai-Wei Chang, Shih-Fu Chang<br>
-			[<a href="https://aclanthology.org/2022.findings-emnlp.399/">Paper</a>][<a href="https://github.com/Hxyou/HumanCog">Code</a>]<br>
-			<br><br>
-			<b>Technical Reports</b><br>
-			<img src="fig/second_pretrain.jpg" alt="Second_Pretrain" style="width: 650px; max-width: 100%; height: auto;"><br>
-			<b>An empirical study of QA-oriented pretraining</b><br>
-			<strong>Rui Sun</strong><br>
-			[<a href="https://github.com/ThreeSR/QA-Oriented-Pretraining">GitHub Repo</a>]<br>
-			<img src="fig/llm_accountability.png" alt="LLM Accountability" style="width: 600px; max-width: 100%; height: auto;"><br>
-			<b>A Survey of LLM Accountability in Education, Healthcare, and Human Resources</b><br>
-			Abdolrahim Arjomand, Oscar Granadino Horvath, <strong>Rui Sun†</strong>, Weihan Qu († denotes correspondence author)<br>
-			[<a href="https://drive.google.com/file/d/1OFeQSeKtPY2qTvoGbnxNhq1mDIIENFmD/view?usp=sharing">Report</a>] [<a href="https://drive.google.com/file/d/16TTXbwEEyiYI785MpWzRRbG6eHIcCiDi/view?usp=sharing">Slide</a>]
-		</p>
-		<h3 id="exp">Experience</h3>
-		<p>
-			<a href="https://web.cs.ucla.edu/~kwchang/members/">UCLA NLP</a>, Research Assistant<br>
-			Advisor: <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>, Sep 2024 -- Present<br>
+			<div>
+				<div class="title">GENOME: Generative Neuro-Symbolic Visual Reasoning by Growing and Reusing Modules</div>
+				<div class="authors">Zhenfang Chen*, <strong>Rui Sun*</strong>, Wenjun Liu*, Yining Hong, Chuang Gan</div>
+				<div class="venue">ICLR 2024</div>
+				<div>[<a href="https://openreview.net/forum?id=MNShbDSxKH">Paper</a>] [<a href="https://vis-www.cs.umass.edu/genome/">Project Page</a>] [<a href="https://drive.google.com/file/d/1MbTWM1QypP-aog15BeO6LxDg346r7f1I/view?usp=drive_link">Video Demo</a>] [<a href="https://github.com/UMass-Foundation-Model/genome">Code</a>] [<a href="https://x.com/_akhaliq/status/1722472406818701724">Twitter</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/idealgpt.jpg" alt="IdealGPT"></div>
+			<div>
+				<div class="title">IdealGPT: Iteratively Decomposing Vision and Language Reasoning via Large Language Models</div>
+				<div class="authors">Haoxuan You*, <strong>Rui Sun*</strong>, Zhecan Wang*, Long Chen, Gengyu Wang, Hammad A. Ayyubi, Kai-Wei Chang, Shih-Fu Chang</div>
+				<div class="venue">Findings of EMNLP 2023 (long)</div>
+				<div>[<a href="https://aclanthology.org/2023.findings-emnlp.755.pdf">Paper</a>] [<a href="https://github.com/Hxyou/IdealGPT">Code</a>] <a href="https://github.com/Hxyou/IdealGPT"><img class="badge" src="https://img.shields.io/github/stars/Hxyou/IdealGPT?style=social" alt="GitHub stars"></a> <a href="https://scholar.google.com/scholar?q=IdealGPT%3A+Iteratively+Decomposing+Vision+and+Language+Reasoning+via+Large+Language+Models"><img class="badge" src="https://img.shields.io/badge/citations-117-blue?style=social" alt="Google Scholar citations"></a></div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/unifine.jpg" alt="UniFine"></div>
+			<div>
+				<div class="title">UniFine: A Unified and Fine-grained Approach for Zero-shot Vision-Language Understanding</div>
+				<div class="authors"><strong>Rui Sun*</strong>, Zhecan Wang*, Haoxuan You*, Noel Codella, Kai-Wei Chang, Shih-Fu Chang</div>
+				<div class="venue">Findings of ACL 2023 (long)</div>
+				<div>[<a href="https://aclanthology.org/2023.findings-acl.49/">Paper</a>] [<a href="https://github.com/ThreeSR/UniFine">Code</a>]</div>
+			</div>
+		</div>
+
+		<div class="pub">
+			<div class="thumb"><img src="fig/vcg.jpg" alt="VCG"></div>
+			<div>
+				<div class="title">Find Someone Who: Visual Commonsense Understanding in Human-Centric Grounding</div>
+				<div class="authors">Haoxuan You, <strong>Rui Sun</strong>, Zhecan Wang, Kai-Wei Chang, Shih-Fu Chang</div>
+				<div class="venue">Findings of EMNLP 2022 (long)</div>
+				<div>[<a href="https://aclanthology.org/2022.findings-emnlp.399/">Paper</a>] [<a href="https://github.com/Hxyou/HumanCog">Code</a>]</div>
+			</div>
+		</div>
+
+		<h4>Technical Reports</h4>
+		<div class="pub">
+			<div class="thumb"><img src="fig/second_pretrain.jpg" alt="Second_Pretrain"></div>
+			<div>
+				<div class="title">An empirical study of QA-oriented pretraining</div>
+				<div class="authors"><strong>Rui Sun</strong></div>
+				<div>[<a href="https://github.com/ThreeSR/QA-Oriented-Pretraining">GitHub Repo</a>]</div>
+			</div>
+		</div>
+		<div class="pub">
+			<div class="thumb"><img src="fig/llm_accountability.png" alt="LLM Accountability"></div>
+			<div>
+				<div class="title">A Survey of LLM Accountability in Education, Healthcare, and Human Resources</div>
+				<div class="authors">Abdolrahim Arjomand, Oscar Granadino Horvath, <strong>Rui Sun†</strong>, Weihan Qu († denotes correspondence author)</div>
+				<div>[<a href="https://drive.google.com/file/d/1OFeQSeKtPY2qTvoGbnxNhq1mDIIENFmD/view?usp=sharing">Report</a>] [<a href="https://drive.google.com/file/d/16TTXbwEEyiYI785MpWzRRbG6eHIcCiDi/view?usp=sharing">Slide</a>]</div>
+			</div>
+		</div>
+
+		<h2 id="exp">Experience</h2>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://web.cs.ucla.edu/~kwchang/members/">UCLA NLP</a>, Research Assistant</span><span class="date">Sep 2024 -- Present</span></div>
+			<div class="who">Advisor: <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a></div>
 			<!-- Text-to-Video Generation <br> -->
 			<!-- Multimodal Language Agent (Computer Use Agent and Embodied Agent) <br> -->
-			Embodied Web Agent (Mentor: <a href="https://scholar.google.com/citations?user=PTYxORcAAAAJ">Dr. Yining Hong</a>) (NeurIPS 2025 Datasets and Benchmarks Track <b><span class="spotlight">(Spotlight)</span></b>)<br>
-			Agent Topology (COLM 2026)<br>
-			Agent Memory Use (Under Review)<br>
-			Embodied Agent Experience Learning (Findings of EMNLP 2026)<br>
-			Video Understanding Analysis (NeurIPS 2026)<br>
-			More are on the way... <br>
-			<br>
-			Apple Foundation Model (AFM) Team <a href="https://machinelearning.apple.com/">(Apple AI/ML)</a>, Research Funding Collaboration and  Research Intern<br>
-			Mentor & Manager: <a href="https://scholar.google.com/citations?user=-seCWbAAAAAJ&hl=en">Dr. Ruiyi Zhang</a>, <a href="https://scholar.google.com/citations?user=bAx6oTsAAAAJ&hl=en">Dr. Tian Cao</a>, <a href="https://scholar.google.com/citations?user=lhOY0HkAAAAJ&hl=en">Dr. Zhen Yang</a>, <a href="https://scholar.google.com/citations?user=E64XWyMAAAAJ&hl=en">Dr. Zhe Gan</a><br>
-			Dec 2025 - Jun 2026, Jun 2026 -- Present<br>
-			Multimodal Harness Design (Under Review)<br>
-			Agentic Unified Model (To be released)<br>
-			<br>
-			<a href="https://aws.amazon.com/ai/generative-ai/">AWS GenAI</a>, Research Funding Collaboration<br>
+			<ul>
+				<li>Embodied Web Agent (Mentor: <a href="https://scholar.google.com/citations?user=PTYxORcAAAAJ">Dr. Yining Hong</a>) (NeurIPS 2025 Datasets and Benchmarks Track <b class="spotlight">(Spotlight)</b>)</li>
+				<li>Agent Topology (COLM 2026)</li>
+				<li>Agent Memory Use (Under Review)</li>
+				<li>Embodied Agent Experience Learning (Findings of EMNLP 2026)</li>
+				<li>Video Understanding Analysis (NeurIPS 2026)</li>
+				<li>More are on the way...</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span>Apple Foundation Model (AFM) Team <a href="https://machinelearning.apple.com/">(Apple AI/ML)</a>, Research Funding Collaboration and Research Intern</span><span class="date">Dec 2025 - Jun 2026, Jun 2026 -- Present</span></div>
+			<div class="who">Mentor &amp; Manager: <a href="https://scholar.google.com/citations?user=-seCWbAAAAAJ&hl=en">Dr. Ruiyi Zhang</a>, <a href="https://scholar.google.com/citations?user=bAx6oTsAAAAJ&hl=en">Dr. Tian Cao</a>, <a href="https://scholar.google.com/citations?user=lhOY0HkAAAAJ&hl=en">Dr. Zhen Yang</a>, <a href="https://scholar.google.com/citations?user=E64XWyMAAAAJ&hl=en">Dr. Zhe Gan</a></div>
+			<ul>
+				<li>Multimodal Harness Design (Under Review)</li>
+				<li>Agentic Unified Model (To be released)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://aws.amazon.com/ai/generative-ai/">AWS GenAI</a>, Research Funding Collaboration</span><span class="date">Oct 2025 -- Jun 2026</span></div>
 			<!-- Advisor & Mentor: <a href="https://scholar.google.com/citations?user=d9s3sbQAAAAJ&hl=en">Dr. Hao Cheng</a>, <a href="https://scholar.google.com/citations?user=u1CNjgwAAAAJ&hl=en">Dr. Baolin Peng</a>, <a href="https://scholar.google.com/citations?user=rPRWQHgAAAAJ&hl=en&authuser=1&oi=ao">Dr. Reuben Tan</a>, <a href="https://scholar.google.com/citations?user=CQ1cqKkAAAAJ&hl=en">Dr. Jianfeng Gao</a>, <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>, Jun 2025 -- Present<br> -->
-			Mentor: <a href="https://scholar.google.com/citations?user=FYy4ZxYAAAAJ&hl=en">Dr. Md Mofijul Islam</a>, Oct 2025 -- Jun 2026<br>
-			Multimodal Search Agent (Findings of EMNLP 2026)<br>
-			<br>
-			<a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/">Microsoft Research, Redmond</a> <a href="https://www.microsoft.com/en-us/research/group/deep-learning-group/">(Deep Learning Group)</a>, Research Intern<br>
+			<div class="who">Mentor: <a href="https://scholar.google.com/citations?user=FYy4ZxYAAAAJ&hl=en">Dr. Md Mofijul Islam</a></div>
+			<ul>
+				<li>Multimodal Search Agent (Findings of EMNLP 2026)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://www.microsoft.com/en-us/research/lab/microsoft-research-redmond/">Microsoft Research, Redmond</a> <a href="https://www.microsoft.com/en-us/research/group/deep-learning-group/">(Deep Learning Group)</a>, Research Intern</span><span class="date">Jun 2025 -- Sep 2025</span></div>
 			<!-- Advisor & Mentor: <a href="https://scholar.google.com/citations?user=d9s3sbQAAAAJ&hl=en">Dr. Hao Cheng</a>, <a href="https://scholar.google.com/citations?user=u1CNjgwAAAAJ&hl=en">Dr. Baolin Peng</a>, <a href="https://scholar.google.com/citations?user=rPRWQHgAAAAJ&hl=en&authuser=1&oi=ao">Dr. Reuben Tan</a>, <a href="https://scholar.google.com/citations?user=CQ1cqKkAAAAJ&hl=en">Dr. Jianfeng Gao</a>, <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>, Jun 2025 -- Present<br> -->
-			Mentor & Manager: <a href="https://scholar.google.com/citations?user=d9s3sbQAAAAJ&hl=en">Dr. Hao Cheng</a>, <a href="https://scholar.google.com/citations?user=CQ1cqKkAAAAJ&hl=en">Dr. Jianfeng Gao</a>, Jun 2025 -- Sep 2025<br>
-			Memory Use for Computer Use Agent <br>
-			<br>
-			<a href="https://mitibmwatsonailab.mit.edu/">MIT-IBM Watson AI Lab</a>, Research Assistant<br>
-			Mentor & Advisor: <a href="https://scholar.google.com/citations?user=QSRdIzAAAAAJ&hl=zh-CN">Dr. Zhenfang Chen</a>, <a href="https://scholar.google.com/citations?user=PTeSCbIAAAAJ">Prof. Chuang Gan</a>, Jun 2023 -- Oct 2024<br>
-			Inference Time Scaling for Language Agent with Monte Carlo Tree Search (ICLR 2025)<br>
-			Neuro-Symbolic Visual Reasoning (ICLR 2024)<br>
-			<br>
-			<a href="https://www.ee.columbia.edu/ln/dvmm/">Digital Video and Multimedia (DVMM) Lab, Columbia University</a>, Research Assistant<br>
-			Mentor & Advisor: <a href="https://scholar.google.com/citations?user=BhysChMAAAAJ&hl=en">Dr. Haoxuan You</a>, <a href="https://scholar.google.com/citations?user=-gtmMpIAAAAJ&hl=zh-CN">Prof. Long Chen</a>, <a href="https://scholar.google.com/citations?user=OMVTRscAAAAJ&hl=en">Prof. Shih-Fu Chang</a>, Oct 2021 -- Jun 2023, Oct 2023 -- Jun 2024<br>
-			Vision and Language Understanding Evaluation (NeurIPS 2024 Datasets and Benchmarks Track)<br>
-			Vision Language Models Hallucination Mitigation (ACM MM 2024)<br>
-			Large Language Model Aided Visual Reasoning (Findings of EMNLP 2023)<br>
-			Zero-shot Vision-Language Understanding (Findings of ACL 2023)<br>
-			Human-centric Visual Commonsense Grounding Dataset (Findings of EMNLP 2022)<br>
-			Task-oriented Pretraining (Second-stage Pretraining) of Vision-Language Pretrained Models (Technical Report)<br>
-			<br>
-			<a href="http://www1.cs.columbia.edu/nlp/index.cgi">Columbia NLP</a>, Research Assistant<br>
-			Advisor: <a href="https://scholar.google.com/citations?user=jee2Dy0AAAAJ&hl=en">Prof. Zhou Yu</a>, Sep 2023 -- Mar 2024<br>
+			<div class="who">Mentor &amp; Manager: <a href="https://scholar.google.com/citations?user=d9s3sbQAAAAJ&hl=en">Dr. Hao Cheng</a>, <a href="https://scholar.google.com/citations?user=CQ1cqKkAAAAJ&hl=en">Dr. Jianfeng Gao</a></div>
+			<ul>
+				<li>Memory Use for Computer Use Agent</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://mitibmwatsonailab.mit.edu/">MIT-IBM Watson AI Lab</a>, Research Assistant</span><span class="date">Jun 2023 -- Oct 2024</span></div>
+			<div class="who">Mentor &amp; Advisor: <a href="https://scholar.google.com/citations?user=QSRdIzAAAAAJ&hl=zh-CN">Dr. Zhenfang Chen</a>, <a href="https://scholar.google.com/citations?user=PTeSCbIAAAAJ">Prof. Chuang Gan</a></div>
+			<ul>
+				<li>Inference Time Scaling for Language Agent with Monte Carlo Tree Search (ICLR 2025)</li>
+				<li>Neuro-Symbolic Visual Reasoning (ICLR 2024)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://www.ee.columbia.edu/ln/dvmm/">Digital Video and Multimedia (DVMM) Lab, Columbia University</a>, Research Assistant</span><span class="date">Oct 2021 -- Jun 2023, Oct 2023 -- Jun 2024</span></div>
+			<div class="who">Mentor &amp; Advisor: <a href="https://scholar.google.com/citations?user=BhysChMAAAAJ&hl=en">Dr. Haoxuan You</a>, <a href="https://scholar.google.com/citations?user=-gtmMpIAAAAJ&hl=zh-CN">Prof. Long Chen</a>, <a href="https://scholar.google.com/citations?user=OMVTRscAAAAJ&hl=en">Prof. Shih-Fu Chang</a></div>
+			<ul>
+				<li>Vision and Language Understanding Evaluation (NeurIPS 2024 Datasets and Benchmarks Track)</li>
+				<li>Vision Language Models Hallucination Mitigation (ACM MM 2024)</li>
+				<li>Large Language Model Aided Visual Reasoning (Findings of EMNLP 2023)</li>
+				<li>Zero-shot Vision-Language Understanding (Findings of ACL 2023)</li>
+				<li>Human-centric Visual Commonsense Grounding Dataset (Findings of EMNLP 2022)</li>
+				<li>Task-oriented Pretraining (Second-stage Pretraining) of Vision-Language Pretrained Models (Technical Report)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="http://www1.cs.columbia.edu/nlp/index.cgi">Columbia NLP</a>, Research Assistant</span><span class="date">Sep 2023 -- Mar 2024</span></div>
+			<div class="who">Advisor: <a href="https://scholar.google.com/citations?user=jee2Dy0AAAAJ&hl=en">Prof. Zhou Yu</a></div>
 			<!-- Currently working on Model Editing and Fine-grained and Explainable Visual Categorization<br> -->
-			Fine-grained and Explainable Visual Categorization (More details can be found in <a href="https://dl.acm.org/doi/pdf/10.1145/3664647.3684993">this paper</a>)<br>
-			<br>
-			<a href="https://rizzolab.org/">Rehab Engineering Alliance & Center Transforming Low Vision, NYU Langone Health</a>, Research Assistant<br>
-			Advisor: <a href="https://scholar.google.com/citations?user=TmPZ5uEAAAAJ&hl=en">Prof. JohnRoss Rizzo</a>, <a href="https://scholar.google.com/citations?user=jee2Dy0AAAAJ&hl=en">Prof. Zhou Yu</a>, Jun 2023 -- Aug 2023<br>
-			AI for Social Good: Deploy Vision-Language & Large Language Models in wearable devices for Blindness and Low Vision People (More details can be found in <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2236097&HistoricalAwards=false">this page</a>)<br>
-			<br>
-			<a href="https://iip-xdu.github.io/index.html">Intelligent Information Processing (IIP) Lab, Xidian University</a>, Research Assistant<br>
+			<ul>
+				<li>Fine-grained and Explainable Visual Categorization (More details can be found in <a href="https://dl.acm.org/doi/pdf/10.1145/3664647.3684993">this paper</a>)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://rizzolab.org/">Rehab Engineering Alliance &amp; Center Transforming Low Vision, NYU Langone Health</a>, Research Assistant</span><span class="date">Jun 2023 -- Aug 2023</span></div>
+			<div class="who">Advisor: <a href="https://scholar.google.com/citations?user=TmPZ5uEAAAAJ&hl=en">Prof. JohnRoss Rizzo</a>, <a href="https://scholar.google.com/citations?user=jee2Dy0AAAAJ&hl=en">Prof. Zhou Yu</a></div>
+			<ul>
+				<li>AI for Social Good: Deploy Vision-Language &amp; Large Language Models in wearable devices for Blindness and Low Vision People (More details can be found in <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2236097&HistoricalAwards=false">this page</a>)</li>
+			</ul>
+		</div>
+		<div class="exp">
+			<div class="exp-head"><span><a href="https://iip-xdu.github.io/index.html">Intelligent Information Processing (IIP) Lab, Xidian University</a>, Research Assistant</span><span class="date">Sep 2020 -- Jul 2021</span></div>
 			<!-- Advisor & Mentor: <a href="https://scholar.google.com/citations?user=mcIEFDMAAAAJ&hl=zh-CN">Prof. Jingwei Xin</a>, <a href="https://scholar.google.com/citations?user=SRBn7oUAAAAJ&hl">Prof. Nannan Wang</a>, Sep 2020 -- Jul 2021<br> -->
-			Advisor: <a href="https://scholar.google.com/citations?user=SRBn7oUAAAAJ&hl">Prof. Nannan Wang</a>, Sep 2020 -- Jul 2021<br>
-			Human Face Frontalization and Hallucination (More details can be found <a href="https://ieeexplore.ieee.org/document/10115425">here</a>)<br>
-		</p>
-		<p>
-			<img src="fig/iip_colorful.png" alt="IIP" style="width: 120px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/dvmm.gif" alt="DVMM" style="width: 128px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/nyu_langone.png" alt="NYU_Langone" style="width: 90px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/mit_ibm.jpg" alt="MIT_IBM" style="width: 50px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/columbia_nlp.jpg" alt="CU_NLP" style="width: 50px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/ucla_nlp.png" alt="UCLA_NLP" style="width: 50px; max-width: 100%; height: auto;"><br>
-		</p>
+			<div class="who">Advisor: <a href="https://scholar.google.com/citations?user=SRBn7oUAAAAJ&hl">Prof. Nannan Wang</a></div>
+			<ul>
+				<li>Human Face Frontalization and Hallucination (More details can be found <a href="https://ieeexplore.ieee.org/document/10115425">here</a>)</li>
+			</ul>
+		</div>
+		<div class="logos">
+			<img src="fig/iip_colorful.png" alt="IIP"><img src="fig/dvmm.gif" alt="DVMM"><img src="fig/nyu_langone.png" alt="NYU_Langone"><img src="fig/mit_ibm.jpg" alt="MIT_IBM" style="height: 56px;"><img src="fig/columbia_nlp.jpg" alt="CU_NLP"><img src="fig/ucla_nlp.png" alt="UCLA_NLP">
+		</div>
 		<!-- <p>
 			<img src="fig/xdu.jpg" alt="Xidian" style="width: 50px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/columbia.jpg" alt="Roar Lions!" style="width: 50px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/ucla.png" alt="Go Bruins!" style="width: 50px; max-width: 100%; height: auto;"><br>
 		</p> -->
-		<b>Collaborations</b><br>
-		<p>
-			<img src="fig/microsoft.jpg" alt="Microsoft" style="width: 220px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/aws.png" alt="AWS" style="width: 70x; height: 70px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/apple.svg" alt="Google" style="width: 70x; height: 70px;"><br>
-		</p>
-		<b>Sponsors</b><br>
-		<p>
-			<img src="fig/google_research.jpg" alt="Google" style="width: 220px; max-width: 100%; height: auto;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="fig/amazon_science.jpg" alt="Amazon" style="width: 220px; max-width: 100%; height: auto;"><br>
-		</p>
-		<h3>Honors & Awards</h3>
-		<p>
-			CVPR 2026 Outstanding Reviewer (Top 5%)<br>
-			Research fund from <a href="https://www.sciencehub.ucla.edu/">Amazon Science Hub</a> (with <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>), 2025<br>
-			Research fund from <a href="https://research.google/programs-and-events/research-scholar-program/recipients/?filtertab=2025">Google Research Scholar Program</a> (with <a href="https://scholar.google.com/citations?user=16r7ZhsAAAAJ">Prof. Chris Thomas</a>), 2025 <br>
-			Interdisciplinary Contest in Modeling (ICM), Meritorious Winner, 2018
-		</p>
-		<h3>Service</h3>
-		<p>
-			<!-- <b>Conference Reviewer</b><br> -->
-			<b>Invited Talk</b><br>
-			Embodied Web Agents: Bridging Physical-Digital Realms for Integrated Agent Intelligence (Invited Talk at USC ISI Natural Language Group), Feb 2026<br>
-			<br>
-			<b>Reviewer</b><br>
-			NLP: EMNLP, EACL, NAACL, ACL Rolling Review (ARR), ACL<br>
-			AI: AAAI<br>
-			Multimedia: ACM MM<br>
-			ML: ICLR, NeurIPS Dataset & Benchmark Track, NeurIPS Postion Paper Track, NeurIPS<br>
-			Computer Vision: CVPR, ECCV<br>
-			Journal: JAIR, JMLR <br>
-			Workshop: Scaling Environments for Agents (SEA), NeurIPS 2025 Workshop<br>
-			Trust Before Use: Building Foundation Models that You Can Trust (T2FM), ICCV 2025 Workshop<br>
-			Student Research Workshop (SRW), ACL 2026<br>
-			The 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving, COLM 2026<br>
-			DocInsights Workshop, EMNLP 2026<br>
-			<!-- EMNLP 2023, AAAI 2024, ACL Rolling Review (ARR), EACL 2024, NAACL 2024, ACL 2024, ACM MM 2024<br> -->
-			<br>
-			<b>Conference Volunteer</b><br>
-			NeruIPS 2025<br>
-			<br>
-			<b>Teaching Assistant at UCLA</b><br>
-			CS 31 Introduction to Computer Science, worked with Prof. David Smallberg, Spring 2026<br>
-			CS M146 Introduction to Machine Learning, worked with Prof. Kai-Wei Chang, Fall 2025<br>
-			<br>
-			<b>Teaching Assistant at Columbia</b><br>
-			EECS 6699 Mathematics of Deep Learning, worked with Prof. Predrag Jelenkovic, Spring 2024<br>
-			COMS 4995 Deep Learning for Computer Vision, worked with Prof. Peter Belhumeur, Fall 2023<br>
-			ELEN 4815 Random Signals and Noise, worked with Prof. Irving Kalet, Spring 2023<br>
-			COMS 4995 Neural Networks & Deep Learning, worked with Prof. Richard Zemel, Fall 2022<br>
-			COMS 4732 Computer Vision II, worked with Prof. Carl Vondrick, Spring 2022<br>
-		</p>
-		<h3>Misc</h3>
-		<p>
-			<strong>Students worked/working with me</strong> (I feel fortunate to work with these talented students)<br>
-			<a href="https://maxinewu5.github.io/">Maxine Wu </a> (co-mentor with Dr. Yining Hong, UCLA Undergraduate Student -> Stanford CS Master's Student)<br>
-			<a href="https://alchien22.github.io/"> Alexander Chien </a> (co-mentor with Dr. Yining Hong, UCLA Undergraduate Student -> UCLA CS Master's Student)<br>
-			<a href="https://scholar.google.com/citations?user=b93i-bwAAAAJ&hl=en"> Junhua Huang </a> (UCLA CS Master's Student)<br>
-			<a href="https://scholar.google.com/citations?user=SQB3TgwAAAAJ&hl=en"> Yu-Han Huang </a> (National Taiwan University Undergraduate Student)<br>
-			<a href="https://www.linkedin.com/in/yuvialiu/"> Yuvia Liu </a> (UCLA Undergraduate Student)<br>
-		</p>
+		<h4>Collaborations</h4>
+		<div class="logos">
+			<img src="fig/microsoft.jpg" alt="Microsoft"><img src="fig/aws.png" alt="AWS"><img src="fig/apple.svg" alt="Apple">
+		</div>
+		<h4>Sponsors</h4>
+		<div class="logos sponsors">
+			<img src="fig/google_research.jpg" alt="Google"><img src="fig/amazon_science.jpg" alt="Amazon">
+		</div>
+
+		<h2 id="honors">Honors &amp; Awards</h2>
+		<ul>
+			<li>CVPR 2026 Outstanding Reviewer (Top 5%)</li>
+			<li>Research fund from <a href="https://www.sciencehub.ucla.edu/">Amazon Science Hub</a> (with <a href="https://scholar.google.com/citations?hl=en&user=fqDBtzYAAAAJ">Prof. Kai-Wei Chang</a>), 2025</li>
+			<li>Research fund from <a href="https://research.google/programs-and-events/research-scholar-program/recipients/?filtertab=2025">Google Research Scholar Program</a> (with <a href="https://scholar.google.com/citations?user=16r7ZhsAAAAJ">Prof. Chris Thomas</a>), 2025</li>
+			<li>Interdisciplinary Contest in Modeling (ICM), Meritorious Winner, 2018</li>
+		</ul>
+
+		<h2 id="service">Service</h2>
+		<!-- <b>Conference Reviewer</b><br> -->
+		<h4>Invited Talk</h4>
+		<ul>
+			<li>Embodied Web Agents: Bridging Physical-Digital Realms for Integrated Agent Intelligence (Invited Talk at USC ISI Natural Language Group), Feb 2026</li>
+		</ul>
+		<h4>Reviewer</h4>
+		<ul>
+			<li>NLP: EMNLP, EACL, NAACL, ACL Rolling Review (ARR), ACL</li>
+			<li>AI: AAAI</li>
+			<li>Multimedia: ACM MM</li>
+			<li>ML: ICLR, NeurIPS Dataset &amp; Benchmark Track, NeurIPS Postion Paper Track, NeurIPS</li>
+			<li>Computer Vision: CVPR, ECCV</li>
+			<li>Journal: JAIR, JMLR</li>
+			<li>Workshop: Scaling Environments for Agents (SEA), NeurIPS 2025 Workshop; Trust Before Use: Building Foundation Models that You Can Trust (T2FM), ICCV 2025 Workshop; Student Research Workshop (SRW), ACL 2026; The 2nd Workshop on Lifelong Agents: Learning, Aligning, and Evolving, COLM 2026; DocInsights Workshop, EMNLP 2026</li>
+		</ul>
+		<!-- EMNLP 2023, AAAI 2024, ACL Rolling Review (ARR), EACL 2024, NAACL 2024, ACL 2024, ACM MM 2024<br> -->
+		<h4>Conference Volunteer</h4>
+		<ul>
+			<li>NeruIPS 2025</li>
+		</ul>
+		<h4>Teaching Assistant at UCLA</h4>
+		<ul>
+			<li>CS 31 Introduction to Computer Science, worked with Prof. David Smallberg, Spring 2026</li>
+			<li>CS M146 Introduction to Machine Learning, worked with Prof. Kai-Wei Chang, Fall 2025</li>
+		</ul>
+		<h4>Teaching Assistant at Columbia</h4>
+		<ul>
+			<li>EECS 6699 Mathematics of Deep Learning, worked with Prof. Predrag Jelenkovic, Spring 2024</li>
+			<li>COMS 4995 Deep Learning for Computer Vision, worked with Prof. Peter Belhumeur, Fall 2023</li>
+			<li>ELEN 4815 Random Signals and Noise, worked with Prof. Irving Kalet, Spring 2023</li>
+			<li>COMS 4995 Neural Networks &amp; Deep Learning, worked with Prof. Richard Zemel, Fall 2022</li>
+			<li>COMS 4732 Computer Vision II, worked with Prof. Carl Vondrick, Spring 2022</li>
+		</ul>
+
+		<h2 id="misc">Misc</h2>
+		<h4>Students worked/working with me</h4>
+		<p class="muted" style="margin-top: 0;">I feel fortunate to work with these talented students.</p>
+		<ul>
+			<li><a href="https://maxinewu5.github.io/">Maxine Wu</a> (co-mentor with Dr. Yining Hong, UCLA Undergraduate Student -> Stanford CS Master's Student)</li>
+			<li><a href="https://alchien22.github.io/">Alexander Chien</a> (co-mentor with Dr. Yining Hong, UCLA Undergraduate Student -> UCLA CS Master's Student)</li>
+			<li><a href="https://scholar.google.com/citations?user=b93i-bwAAAAJ&hl=en">Junhua Huang</a> (UCLA CS Master's Student)</li>
+			<li><a href="https://scholar.google.com/citations?user=SQB3TgwAAAAJ&hl=en">Yu-Han Huang</a> (National Taiwan University Undergraduate Student)</li>
+			<li><a href="https://www.linkedin.com/in/yuvialiu/">Yuvia Liu</a> (UCLA Undergraduate Student)</li>
+		</ul>
+		<!-- Photos section, removed from the page 2026-12-05 (kept for the record)
 		<strong>Photos</strong><br>
 		<p>
 			<img src="fig/royce_hall2.jpg" alt="Fall" style="width: px; height: 227px;"> &nbsp;&nbsp;&nbsp;
@@ -577,12 +838,17 @@ More news is on the way...
 			<br>
 			<a href="photos.html">Old Photos</a>
 		</p>
-<!-- 		<a href='https://clustrmaps.com/site/1bwuf'  title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=ffffff&w=350&t=n&d=CY53cNKmeCLi9H5dBQeh2tIAkA_59a_qE7bYGFcDRrI'/></a> -->
-		<!-- ClustrMaps visitor map: the service died (domain now resolves to 127.0.0.1), script kept for the record -->
-		<!-- <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=CY53cNKmeCLi9H5dBQeh2tIAkA_59a_qE7bYGFcDRrI'></script> -->
-		<div id="visitor-map" style="max-width: 300px; margin: 8px 0 24px;">
-			<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=9f7qhqnjrr-xyx4zAOVIk8wIbzwwrdYYSWrz5o0_ywA&cl=ffffff&w=a"></script>
-		</div>
+		-->
+
+		<footer>
+			If you would like to know more about me, you could view the source code of this webpage for more information. (Right-click the page and select View Page Source)
+	<!-- 		<a href='https://clustrmaps.com/site/1bwuf'  title='Visit tracker'><img src='//clustrmaps.com/map_v2.png?cl=ffffff&w=350&t=n&d=CY53cNKmeCLi9H5dBQeh2tIAkA_59a_qE7bYGFcDRrI'/></a> -->
+			<!-- ClustrMaps visitor map: the service died (domain now resolves to 127.0.0.1), script kept for the record -->
+			<!-- <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=CY53cNKmeCLi9H5dBQeh2tIAkA_59a_qE7bYGFcDRrI'></script> -->
+			<div id="visitor-map" style="max-width: 300px; margin: 16px 0 0;">
+				<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=9f7qhqnjrr-xyx4zAOVIk8wIbzwwrdYYSWrz5o0_ywA&cl=ffffff&w=a"></script>
+			</div>
+		</footer>
 		<!-- Click-to-zoom lightbox: click any figure to enlarge, click anywhere (or press Esc) to dismiss -->
 		<script>
 		(function () {
@@ -599,8 +865,7 @@ More news is on the way...
 			document.addEventListener('keydown', function (e) {
 				if (e.key === 'Escape') close();
 			});
-			document.querySelectorAll('img').forEach(function (im) {
-				if (im.closest('a') || im.closest('#lightbox') || im.closest('#visitor-map')) return;
+			document.querySelectorAll('.pub .thumb img').forEach(function (im) {
 				im.classList.add('zoomable');
 				im.addEventListener('click', function () {
 					big.src = im.src;
